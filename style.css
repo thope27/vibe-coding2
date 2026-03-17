@@ -1,0 +1,75 @@
+/* Base tweaks (Bootstrap handles most of the layout) */
+:root {
+  --brand: #0d6efd; /* Bootstrap primary */
+}
+
+body {
+    background-color: black;
+}
+/* Card polish */
+.pricing-card {
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 1rem;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  will-change: transform;
+}
+
+/* Price color — keeps semantic HTML, styles here instead of inline */
+.price {
+  color: #198754; /* Bootstrap “success” green */
+}
+
+/* Feature list dividers already handled by Bootstrap utilities (.border-bottom).
+   If you want custom spacing, adjust here. */
+.features li:last-child {
+  border-bottom: 0 !important;
+}
+
+/* Card hover (entire card) */
+.pricing-card:hover,
+.pricing-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 1.25rem 2.5rem rgba(13, 110, 253, .18);
+  border-color: rgba(13,110,253,.35);
+}
+
+/* Optional subtle ring/glow using pseudo-element */
+.pricing-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(13,110,253,.18), rgba(34,211,238,.18));
+  opacity: 0;
+  transition: opacity .2s ease;
+  z-index: -1;
+  filter: blur(10px);
+}
+.pricing-card:hover::after,
+.pricing-card:focus-within::after {
+  opacity: 1;
+}
+
+/* Button hover is provided by Bootstrap; add a subtle lift for feel */
+.btn.btn-primary {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.5rem 1rem rgba(13,110,253,.15);
+}
+
+/* Small screens: tighten vertical rhythm a bit */
+@media (max-width: 576px) {
+  .card-body { padding: 1.25rem !important; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pricing-card,
+  .pricing-card::after,
+  .btn.btn-primary {
+    transition: none;
+  }
+}
